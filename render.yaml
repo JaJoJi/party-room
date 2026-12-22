@@ -1,0 +1,18 @@
+# One-click game server on Render (https://render.com): New → Blueprint → pick this repo.
+# The server also serves the web app, so its own URL works on its own too.
+services:
+  - type: web
+    name: party-room
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      # Lets the GitHub Pages site talk to this server.
+      - key: CLIENT_ORIGIN
+        value: https://jajoji.github.io
